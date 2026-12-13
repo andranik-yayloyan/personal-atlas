@@ -50,7 +50,7 @@ body {
 	font-family: var(--font-body);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-    background: #efeded;
+	background: #efeded;
 }
 
 button {
@@ -79,10 +79,6 @@ h1 {
 	line-height: var(--heading-line-height);
 	letter-spacing: var(--letter-spacing-tight);
 	margin-bottom: 2rem;
-}
-
-.header h1 {
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
 }
 
 .header p {
@@ -143,26 +139,26 @@ h1 {
 
 .carousel__button--prev,
 .carousel__button--next {
-    color: var(--album-accent);
-    transition: color 0.3s ease;
+	color: var(--album-accent);
+	transition: color 0.3s ease;
 }
 
 .carousel__button--prev:hover,
 .carousel__button--next:hover {
-    color: var(--album-accent-light);
+	color: var(--album-accent-light);
 }
 
 /* Slides */
 
 .carousel__slide {
-    flex-shrink: 0;
-    text-align: center;
-    transition:
-        width 0.65s cubic-bezier(0.36, 1, 0.36, 1),
-        opacity 0.65s ease,
-        transform 0.75s cubic-bezier(0.36, 1, 0.36, 1),
-        filter 0.65s ease;
-    will-change: transform, opacity;
+	flex-shrink: 0;
+	text-align: center;
+	transition:
+		width 0.65s cubic-bezier(0.36, 1, 0.36, 1),
+		opacity 0.65s ease,
+		transform 0.75s cubic-bezier(0.36, 1, 0.36, 1),
+		filter 0.65s ease;
+	will-change: transform, opacity;
 }
 
 .carousel__slide.is-active {
@@ -172,9 +168,9 @@ h1 {
 }
 
 .carousel__slide.is-active .carousel__image {
-    box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.18),
-        0 3px 8px rgba(0, 0, 0, 0.10);
+	box-shadow:
+		0 12px 28px rgba(0, 0, 0, 0.18),
+		0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
 .carousel__slide.is-near {
@@ -190,33 +186,32 @@ h1 {
 }
 
 .carousel__slide.is-hidden {
-    display: none;
-    opacity: 0;
-    transform: scale(0.8);
+	display: none;
+	opacity: 0;
+	transform: scale(0.8);
 }
 
 /* Slide animation */
 
 @keyframes slide-appear {
-    from {
-        opacity: 0;
-        filter: blur(10px);
-    }
+	from {
+		opacity: 0;
+		filter: blur(10px);
+	}
 
-    to {
-        filter: blur(0);
-    }
+	to {
+		filter: blur(0);
+	}
 }
 
 .carousel__slide.is-active {
-    animation: slide-appear 0.7s ease both;
+	animation: slide-appear 0.7s ease both;
 }
 
 .carousel__slide.is-near,
 .carousel__slide.is-far {
-    animation: slide-appear 0.7s ease both;
+	animation: slide-appear 0.7s ease both;
 }
-
 
 /* Images */
 
@@ -234,10 +229,6 @@ h1 {
 	font-family: var(--font-heading);
 	font-size: 1.4rem;
 	font-weight: var(--weight-regular);
-}
-
-.carousel__name {
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 /* =========================
@@ -374,52 +365,63 @@ h1 {
 	}
 }
 
-
 /* =================================
    ALBUM THEMES
 ================================= */
 
-/* 1. GRAPHITE SILVER */
+/* 1. PAPER  */
+body[data-theme='paper'] {
+	--album-background: #efebe3;
+	--album-surface: #e3ddd0;
 
-[data-theme="graphite"] {
-    --album-background: #34363A;
-    --album-surface: #484A4E;
+	--album-text: #2e2b27;
+	--album-text-muted: #625c52;
 
-    --album-text: #E5E0D8;
-    --album-text-muted: #BFC0C0;
-
-    --album-accent: #A7A9AC;
-    --album-accent-light: #C5C6C7;
+	--album-accent: #7a6a55;
+	--album-accent-light: #5e4f3c;
 }
 
-/* 2. MUTED OLIVE */
+/* 2. GRAPHITE  */
 
-[data-theme="olive"] {
-    --album-background: #343B36;
-    --album-surface: #49534B;
+body[data-theme='graphite'] {
+	--album-background: #414448;
+	--album-surface: #52555b;
 
-    --album-text: #E1E5DA;
-    --album-text-muted: #BFC9BA;
+	--album-text: #eae7e1;
+	--album-text-muted: #babcbf;
 
-    --album-accent: #9DAA92;
-    --album-accent-light: #C2CBBB;
+	--album-accent: #aeb2b7;
+	--album-accent-light: #c5c6c7;
 }
 
-[data-theme="garnet"] {
-    --album-background: #421820;
-    --album-surface: #592832;
+/* 3.  OLIVE */
 
-    --album-text: #F2E6E2;
-    --album-text-muted: #D9AEAD;
+body[data-theme='olive'] {
+	--album-background: #404a40;
+	--album-surface: #515d51;
 
-    --album-accent: #C04A52;
-    --album-accent-light: #E8C9C6;
+	--album-text: #e7e9e2;
+	--album-text-muted: #bbc3b7;
 
-    --album-image-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.30);
+	--album-accent: #abb9a2;
+	--album-accent-light: #c2cbbb;
+}
 
-    --album-text-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.25);
+/* 4.  GARNET */
+
+body[data-theme='garnet'] {
+	--album-background: #513439;
+	--album-surface: #654349;
+
+	--album-text: #eee5e2;
+	--album-text-muted: #cdb7b7;
+
+	--album-accent: #d0959a;
+	--album-accent-light: #e8c9c6;
+
+	--album-image-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+
+	--album-text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 /* =================================
@@ -427,68 +429,61 @@ h1 {
 ================================= */
 
 body {
-    background-color: var(--album-background);
-    color: var(--album-text);
+	background-color: var(--album-background);
+	color: var(--album-text);
 
-    transition:
-        background-color 0.6s ease,
-        color 0.6s ease;
+	transition:
+		background-color 0.6s ease,
+		color 0.6s ease;
 }
 
 .header h1 {
-    color: var(--album-text);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-
-    transition: color 0.6s ease;
+	color: var(--album-text);
+	transition: color 0.6s ease;
 }
 
 .header p {
-    color: var(--album-text-muted);
-
-    transition: color 0.6s ease;
+	color: var(--album-text-muted);
+	transition: color 0.6s ease;
 }
 
 .carousel__name {
-    color: var(--album-text);
-
-    transition: color 0.6s ease;
+	color: var(--album-text);
+	transition: color 0.6s ease;
 }
 
 .carousel__button--prev,
 .carousel__button--next {
-    color: var(--album-text-muted);
-
-    transition: color 0.3s ease;
+	color: var(--album-text-muted);
+	transition: color 0.3s ease;
 }
 
 .carousel__button--prev:hover,
 .carousel__button--next:hover {
-    color: var(--album-accent);
+	color: var(--album-accent);
 }
 
 .carousel__slide.is-active .carousel__image {
-    box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.28);
+	box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
 }
-
 
 /* Portrait color tint */
 
 .carousel__image {
-    transition: filter 0.5s ease;
+	transition: filter 0.5s ease;
 }
 
 /* Graphite */
-.carousel__slide[data-theme="graphite"] .carousel__image {
-    filter: grayscale(100%);
+.carousel__slide[data-theme='graphite'] .carousel__image {
+	filter: grayscale(100%);
 }
 
 /* Olive */
-.carousel__slide[data-theme="olive"] .carousel__image {
-    filter: grayscale(100%) sepia(15%) hue-rotate(45deg) saturate(55%);
+.carousel__slide[data-theme='olive'] .carousel__image {
+	filter: grayscale(100%) sepia(15%) hue-rotate(45deg) saturate(55%);
 }
 
 /* Garnet */
-.carousel__slide[data-theme="garnet"] .carousel__image {
-    filter: grayscale(100%) sepia(18%) hue-rotate(305deg) saturate(65%);
+.carousel__slide[data-theme='garnet'] .carousel__image {
+	filter: grayscale(100%) sepia(18%) hue-rotate(305deg) saturate(65%);
 }

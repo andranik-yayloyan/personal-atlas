@@ -115,8 +115,8 @@ function updateCarousel() {
 		}
 	});
 
-	document.body.dataset.theme =
-        PEOPLE[currentIndex].theme;
+	//document.body.dataset.theme =
+    //    PEOPLE[currentIndex].theme;
 
 }
 
